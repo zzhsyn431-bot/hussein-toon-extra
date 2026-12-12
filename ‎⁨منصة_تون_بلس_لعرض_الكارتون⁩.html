@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تون بلس | Toon Plus - عالم الكارتون والأنمي</title>
+    
+    <!-- استيراد خط Cairo العربي الاحترافي -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة Tailwind CSS للتصميم المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- مكتبة أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#09090b',
+                            card: '#141418',
+                            surface: '#1e1e24',
+                            red: '#e11d48',
+                            redHover: '#be123c',
+                            silver: '#e2e8f0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تخصيص شريط التمرير وإضافة لمسات بصرية سينمائية */
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #09090b;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e11d48;
+        }
+
+        .silver-gradient-text {
+            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(to top, #09090b 5%, rgba(9, 9, 11, 0.75) 50%, rgba(9, 9, 11, 0.4) 100%),
+                        linear-gradient(to left, rgba(9, 9, 11, 0.9) 10%, rgba(9, 9, 11, 0.2) 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px -10px rgba(225, 29, 72, 0.35);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-rose-600 selection:text-white">
+
+    <!-- ================= شريط التنقل العلوي (Navbar) ================= -->
+    <header class="sticky top-0 z-40 bg-brand-dark/90 backdrop-blur-md border-b border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-4">
+                
+                <!-- الشعار وهوية المنصة -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="resetFilters()">
+                    <div id="site-logo-container" class="relative w-12 h-12 rounded-xl overflow-hidden bg-gradient-to-br from-zinc-800 to-zinc-950 border border-zinc-700 flex items-center justify-center shadow-lg shadow-rose-600/10">
+                        <!-- الشعار الافتراضي SVG مستوحى من Hussein Toon Extra -->
+                        <svg id="default-logo-svg" viewBox="0 0 100 100" class="w-9 h-9">
+                            <defs>
+                                <linearGradient id="silverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="50%" stop-color="#cbd5e1"/>
+                                    <stop offset="100%" stop-color="#64748b"/>
+                                </linearGradient>
+                                <linearGradient id="redGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#f43f5e"/>
+                                    <stop offset="100%" stop-color="#9f1239"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- درع سينمائي -->
+                            <path d="M50 8 L88 22 L88 55 C88 76 50 94 50 94 C50 94 12 76 12 55 L12 22 Z" fill="#18181b" stroke="url(#silverGrad)" stroke-width="4"/>
+                            <!-- حرف H / T مدمج مع زر تشغيل -->
+                            <path d="M32 30 V70 M68 30 V70 M32 50 H68" stroke="url(#silverGrad)" stroke-width="8" stroke-linecap="round"/>
+                            <polygon points="46,40 62,50 46,60" fill="url(#redGrad)"/>
+                        </svg>
+                        <img id="custom-logo-img" src="" alt="شعار تون بلس" class="hidden w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <h1 class="text-xl sm:text-2xl font-black tracking-tight silver-gradient-text">تون بلس</h1>
+                            <span class="bg-rose-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-md uppercase tracking-wider">PLUS</span>
+                        </div>
+                        <p class="text-[11px] text-zinc-400 font-semibold">حسين تون أكسترا • Hussein Toon Extra</p>
+                    </div>
+                </div>
+
+                <!-- شريط البحث (للحواسيب) -->
+                <div class="hidden md:flex flex-1 max-w-md mx-4">
+                    <div class="relative w-full">
+                        <input type="text" id="search-input-desktop" oninput="handleSearch(this.value)" placeholder="ابحث عن كارتون، أنمي، أو مغامرة..." 
+                               class="w-full bg-zinc-900/90 border border-zinc-800 text-sm text-white rounded-xl py-2.5 pr-10 pl-4 focus:outline-none focus:border-rose-500 transition">
+                        <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3 text-zinc-500 text-sm"></i>
+                    </div>
+                </div>
+
+                <!-- أزرار التحكم والنشر -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="openSettingsModal()" title="تخصيص الشعار والبانر" class="p-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white transition">
+                        <i class="fa-solid fa-image"></i>
+                        <span class="hidden lg:inline mr-1.5 text-xs font-bold">تغيير الهوية</span>
+                    </button>
+
+                    <button onclick="openPublishModal()" class="flex items-center gap-2 bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl shadow-lg shadow-rose-600/20 transition">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>نشر كارتون</span>
+                    </button>
+
+                    <button onclick="exportSiteHTML()" title="تحميل الموقع كملف HTML جاهز للنشر" class="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100 text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl transition">
+                        <i class="fa-solid fa-download text-rose-400"></i>
+                        <span class="hidden sm:inline">تصدير الموقع</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- شريط البحث للهواتف -->
+            <div class="pb-3 md:hidden">
+                <div class="relative w-full">
+                    <input type="text" id="search-input-mobile" oninput="handleSearch(this.value)" placeholder="ابحث عن كارتون أو أنمي..." 
+                           class="w-full bg-zinc-900 border border-zinc-800 text-sm text-white rounded-xl py-2 pr-10 pl-4 focus:outline-none focus:border-rose-500">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-2.5 text-zinc-500 text-sm"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= الواجهة الرئيسية (Hero Banner) ================= -->
+    <section class="relative w-full min-h-[400px] sm:min-h-[460px] flex items-center overflow-hidden border-b border-zinc-800/80">
+        <!-- صورة خلفية البانر قابلة للتخصيص -->
+        <div id="hero-bg-wrapper" class="absolute inset-0 z-0">
+            <img id="hero-banner-img" src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1920&q=80" 
+                 alt="بانر تون بلس" class="w-full h-full object-cover object-center opacity-45 scale-105 transition-transform duration-700">
+            <!-- شريط سينمائي زخرفي مستوحى من الشعار المرفق -->
+            <div class="absolute inset-0 hero-overlay"></div>
+            <div class="absolute -left-20 top-10 w-96 h-96 bg-rose-600/15 rounded-full blur-3xl pointer-events-none"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+            <div class="max-w-2xl space-y-5">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-600/20 border border-rose-500/30 text-rose-400 text-xs font-bold">
+                    <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+                    <span>منصة العرض الحصرية • حسين تون أكسترا</span>
+                </div>
+
+                <h2 class="text-3xl sm:text-5xl font-black leading-tight text-white">
+                    استمتع بأقوى مسلسلات وأفلام <span class="text-rose-500">الكارتون</span> بجودة عالية
+                </h2>
+
+                <p class="text-zinc-300 text-sm sm:text-base leading-relaxed">
+                    مرحباً بك في <strong>تون بلس (Toon Plus)</strong>، وجهتك الأولى لمشاهدة أحدث المغامرات الكرتونية والأنمي المدبلج والمترجم مجاناً وبلا حدود.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                    <button onclick="scrollToCatalog()" class="flex items-center gap-2 bg-rose-600 hover:bg-rose-700 text-white font-bold px-6 py-3 rounded-xl shadow-lg shadow-rose-600/30 transition">
+                        <i class="fa-solid fa-play"></i>
+                        <span>تصفح المكتبة الآن</span>
+                    </button>
+                    <button onclick="openSettingsModal()" class="flex items-center gap-2 bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-bold px-5 py-3 rounded-xl transition">
+                        <i class="fa-solid fa-wand-magic-sparkles text-rose-400"></i>
+                        <span>دمج شعارك وبانرك الخاص</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= المحتوى الرئيسي ومكتبة الكارتون ================= -->
+    <main id="catalog-section" class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+        
+        <!-- شريط التصنيفات والإحصائيات -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <div class="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 no-scrollbar" id="category-filters">
+                <button onclick="filterByCategory('الكل')" data-cat="الكل" class="cat-btn active px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 text-white transition whitespace-nowrap">
+                    الكل
+                </button>
+                <button onclick="filterByCategory('أكشن')" data-cat="أكشن" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800 transition whitespace-nowrap">
+                    أكشن وإثارة
+                </button>
+                <button onclick="filterByCategory('مغامرات')" data-cat="مغامرات" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800 transition whitespace-nowrap">
+                    مغامرات
+                </button>
+                <button onclick="filterByCategory('كوميديا')" data-cat="كوميديا" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800 transition whitespace-nowrap">
+                    كوميديا
+                </button>
+                <button onclick="filterByCategory('أنمي')" data-cat="أنمي" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800 transition whitespace-nowrap">
+                    أنمي
+                </button>
+                <button onclick="filterByCategory('كلاسيك')" data-cat="كلاسيك" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800 transition whitespace-nowrap">
+                    كلاسيك
+                </button>
+            </div>
+
+            <div class="text-xs text-zinc-400 font-semibold flex items-center gap-2">
+                <i class="fa-solid fa-film text-rose-500"></i>
+                <span>عدد الأعمال المعروضة: <strong id="total-count" class="text-white">0</strong></span>
+            </div>
+        </div>
+
+        <!-- شبكة بطاقات الكارتون -->
+        <div id="cartoon-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- يتم توليد البطاقات ديناميكياً عبر JavaScript -->
+        </div>
+
+        <!-- رسالة في حال عدم وجود نتائج -->
+        <div id="empty-state" class="hidden text-center py-20 bg-zinc-900/40 rounded-3xl border border-zinc-800/80">
+            <div class="w-16 h-16 bg-zinc-800 rounded-2xl flex items-center justify-center mx-auto mb-4 text-zinc-500 text-2xl">
+                <i class="fa-solid fa-ghost"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">لا توجد نتائج مطابقة</h3>
+            <p class="text-sm text-zinc-400 mb-4">جرب البحث بكلمة أخرى أو أضف كارتوناً جديداً للمكتبة.</p>
+            <button onclick="resetFilters()" class="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold rounded-xl transition">
+                عرض جميع الأعمال
+            </button>
+        </div>
+    </main>
+
+    <!-- ================= نافذة مشغل الفيديو والحلقات (Video Player Modal) ================= -->
+    <div id="player-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="bg-brand-card border border-zinc-800 rounded-2xl w-full max-w-5xl overflow-hidden shadow-2xl my-auto">
+            
+            <!-- رأس المشغل -->
+            <div class="flex items-center justify-between px-5 py-4 border-b border-zinc-800 bg-zinc-900/60">
+                <div class="flex items-center gap-3">
+                    <span id="player-badge" class="px-2.5 py-1 bg-rose-600/20 text-rose-400 border border-rose-500/30 rounded-lg text-xs font-bold">أكشن</span>
+                    <h3 id="player-title" class="text-lg sm:text-xl font-extrabold text-white truncate">عنوان الكارتون</h3>
+                </div>
+                <button onclick="closePlayerModal()" class="w-9 h-9 rounded-xl bg-zinc-800 hover:bg-rose-600 text-zinc-300 hover:text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- منطقة العرض وقائمة الحلقات -->
+            <div class="grid grid-cols-1 lg:grid-cols-3">
+                <!-- شاشة الفيديو -->
+                <div class="lg:col-span-2 bg-black flex flex-col">
+                    <div id="video-wrapper" class="relative w-full aspect-video bg-zinc-950 flex items-center justify-center">
+                        <!-- يتم حقن iframe يوتيوب أو وسم video هنا -->
+                    </div>
+                    <div class="p-5 bg-brand-card border-t border-zinc-800/80">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 id="current-episode-name" class="font-bold text-rose-400 text-sm">الحلقة 1</h4>
+                            <span id="player-rating" class="text-xs font-bold text-amber-400"><i class="fa-solid fa-star ml-1"></i>9.5</span>
+                        </div>
+                        <p id="player-desc" class="text-xs sm:text-sm text-zinc-400 leading-relaxed">وصف الكارتون...</p>
+                    </div>
+                </div>
+
+                <!-- قائمة الحلقات -->
+                <div class="border-t lg:border-t-0 lg:border-r border-zinc-800 bg-zinc-900/40 flex flex-col max-h-[420px]">
+                    <div class="p-4 border-b border-zinc-800 flex items-center justify-between">
+                        <span class="font-bold text-sm text-white"><i class="fa-solid fa-list-ol text-rose-500 ml-2"></i>قائمة الحلقات</span>
+                        <div class="flex items-center gap-2">
+                            <span id="episodes-count-badge" class="text-xs bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded-md">1 حلقة</span>
+                            <button id="add-more-ep-btn" class="text-xs bg-rose-600 hover:bg-rose-700 text-white px-2.5 py-1 rounded-lg font-bold transition flex items-center gap-1" title="إضافة حلقة جديدة لهذا الكارتون">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>حلقة</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="episodes-list" class="p-3 space-y-2 overflow-y-auto flex-1">
+                        <!-- أزرار الحلقات -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= نافذة نشر / إضافة كارتون جديد (Publish Modal) ================= -->
+    <div id="publish-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-brand-card border border-zinc-800 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl my-auto">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-zinc-900/70">
+                <h3 id="publish-modal-heading" class="text-lg font-extrabold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-clapperboard text-rose-500"></i>
+                    <span>نشر كارتون أو مسلسل جديد</span>
+                </h3>
+                <button onclick="closePublishModal()" class="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-rose-600 text-zinc-400 hover:text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="publish-form" onsubmit="handlePublishSubmit(event)" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+                <input type="hidden" id="edit-cartoon-id" value="">
+
+                <!-- بيانات الكارتون الأساسية (تُخفى عند إضافة حلقة لكارتون موجود) -->
+                <div id="cartoon-meta-fields" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-300 mb-1.5">اسم الكارتون *</label>
+                            <input type="text" id="input-title" required placeholder="مثال: أبطال الديجيتال" 
+                                   class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-rose-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-300 mb-1.5">التصنيف *</label>
+                            <select id="input-category" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-rose-500 focus:outline-none">
+                                <option value="أكشن">أكشن</option>
+                                <option value="مغامرات">مغامرات</option>
+                                <option value="كوميديا">كوميديا</option>
+                                <option value="أنمي">أنمي</option>
+                                <option value="كلاسيك">كلاسيك</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-300 mb-1.5">صورة الغلاف (رابط أو رفع من الجهاز)</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="input-image" placeholder="رابط الصورة أو اختر ملفاً..." 
+                                       class="flex-1 bg-zinc-900 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-rose-500 focus:outline-none">
+                                <label class="cursor-pointer px-3 py-2.5 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 rounded-xl text-xs font-bold text-zinc-200 flex items-center justify-center transition" title="رفع صورة غلاف من الجهاز">
+                                    <i class="fa-solid fa-image text-rose-400"></i>
+                                    <input type="file" accept="image/*" onchange="handlePosterUpload(event)" class="hidden">
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-300 mb-1.5">التقييم (من 10)</label>
+                            <input type="number" id="input-rating" step="0.1" min="1" max="10" value="9.2" 
+                                   class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-rose-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-300 mb-1.5">قصة / وصف الكارتون *</label>
+                        <textarea id="input-desc" rows="2" required placeholder="اكتب نبذة مشوقة عن أحداث الكارتون..." 
+                                  class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white focus:border-rose-500 focus:outline-none"></textarea>
+                    </div>
+                </div>
+
+                <!-- قسم إضافة الحلقات (رفع مقطع من الجهاز أو رابط فيديو) -->
+                <div class="border-t border-zinc-800 pt-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <label class="text-xs sm:text-sm font-extrabold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-film text-rose-500"></i>
+                            <span>حلقات ومقاطع الفيديو *</span>
+                        </label>
+                        <button type="button" onclick="addEpisodeBuilderRow()" class="text-xs bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-rose-400 font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>إضافة حلقة أخرى</span>
+                        </button>
+                    </div>
+
+                    <div id="episodes-builder-container" class="space-y-3">
+                        <!-- يتم توليد صفوف الحلقات ديناميكياً -->
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-4 border-t border-zinc-800">
+                    <button type="button" onclick="closePublishModal()" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-zinc-300 transition">
+                        إلغاء
+                    </button>
+                    <button type="submit" id="publish-submit-btn" class="px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs sm:text-sm font-bold text-white shadow-lg shadow-rose-600/25 transition">
+                        <i class="fa-solid fa-check ml-1.5"></i><span>نشر في الموقع الآن</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= نافذة تخصيص الهوية البصرية والشعار (Branding Modal) ================= -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-brand-card border border-zinc-800 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl my-auto">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-zinc-900/70">
+                <h3 class="text-lg font-extrabold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-palette text-rose-500"></i>
+                    <span>تخصيص شعار وبانر الموقع</span>
+                </h3>
+                <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-rose-600 text-zinc-400 hover:text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-5">
+                <p class="text-xs text-zinc-300 leading-relaxed bg-zinc-900/80 p-3 rounded-xl border border-zinc-800">
+                    يمكنك هنا رفع صور شعارك الخاص (<strong>حسين تون أكسترا</strong>) وصورة البانر الرئيسية من جهازك مباشرة، وسيتم حفظها ودمجها تلقائياً عند تصدير ملف الموقع!
+                </p>
+
+                <!-- رفع الشعار -->
+                <div>
+                    <label class="block text-xs font-bold text-zinc-200 mb-2">1. صورة الشعار (Logo) في الشريط العلوي:</label>
+                    <div class="flex items-center gap-3">
+                        <label class="flex-1 cursor-pointer flex items-center justify-center gap-2 bg-zinc-900 hover:bg-zinc-800 border border-dashed border-zinc-600 rounded-xl py-3 px-4 text-xs font-bold text-zinc-200 transition">
+                            <i class="fa-solid fa-upload text-rose-500"></i>
+                            <span>اختر صورة الشعار من جهازك</span>
+                            <input type="file" accept="image/*" onchange="handleImageUpload(event, 'logo')" class="hidden">
+                        </label>
+                        <button onclick="resetCustomAsset('logo')" class="px-3 py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs text-zinc-400 hover:text-white" title="استعادة الافتراضي">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- رفع البانر -->
+                <div>
+                    <label class="block text-xs font-bold text-zinc-200 mb-2">2. صورة البانر الترحيبي (Hero Banner):</label>
+                    <div class="flex items-center gap-3">
+                        <label class="flex-1 cursor-pointer flex items-center justify-center gap-2 bg-zinc-900 hover:bg-zinc-800 border border-dashed border-zinc-600 rounded-xl py-3 px-4 text-xs font-bold text-zinc-200 transition">
+                            <i class="fa-solid fa-image text-rose-500"></i>
+                            <span>اختر صورة البانر من جهازك</span>
+                            <input type="file" accept="image/*" onchange="handleImageUpload(event, 'banner')" class="hidden">
+                        </label>
+                        <button onclick="resetCustomAsset('banner')" class="px-3 py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs text-zinc-400 hover:text-white" title="استعادة الافتراضي">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-zinc-800 flex justify-between items-center">
+                    <button onclick="resetAllData()" class="text-xs text-rose-400 hover:underline font-semibold">
+                        إعادة ضبط المصنع للموقع
+                    </button>
+                    <button onclick="closeSettingsModal()" class="px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-bold text-white transition">
+                        تم الحفظ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= إشعار عائم (Toast Notification) ================= -->
+    <div id="toast" class="fixed bottom-5 left-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-zinc-900 border border-zinc-700 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-bold">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-message">تمت العملية بنجاح</span>
+    </div>
+
+    <!-- ================= تذييل الصفحة (Footer) ================= -->
+    <footer class="bg-zinc-950 border-t border-zinc-900 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>
+                <span class="font-black text-white">تون بلس - Toon Plus</span>
+                <span class="text-zinc-500 text-xs">| بإدارة حسين تون أكسترا</span>
+            </div>
+            <p class="text-xs text-zinc-500 text-center sm:text-left">
+                جميع الحقوق محفوظة © 2026 منصة تون بلس لعرض الكارتون والأنمي.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ================= البرمجة والمنطق التفاعلي (JavaScript) ================= -->
+    <script>
+        // البيانات الافتراضية المبدئية للكارتون
+        const DEFAULT_CARTOONS = [
+            {
+                id: 'c1',
+                title: 'مغامرات الأرنب الشجاع (Big Buck Bunny)',
+                category: 'كوميديا',
+                rating: '9.4',
+                image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Big_buck_bunny_poster_big.jpg/640px-Big_buck_bunny_poster_big.jpg',
+                desc: 'فيلم كرتوني ثلاثي الأبعاد ممتع يحكي قصة أرنب ضخم طيب القلب يواجه مقالب ثلاثة قوارض مشاغبة في الغابة.',
+                episodes: [
+                    { name: 'الفيلم الكامل - جودة عالية', sourceType: 'url', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4' }
+                ]
+            },
+            {
+                id: 'c2',
+                title: 'حلم الفيلة الآلية (Elephants Dream)',
+                category: 'مغامرات',
+                rating: '8.9',
+                image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Elephants_Dream_s5_proog.jpg/640px-Elephants_Dream_s5_proog.jpg',
+                desc: 'رحلة خيالية مذهلة داخل عالم ميكانيكي غامض يبحث فيه البطلان عن أسرار الآلة العملاقة.',
+                episodes: [
+                    { name: 'الحلقة الخاصة الأولى', sourceType: 'url', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4' }
+                ]
+            },
+            {
+                id: 'c3',
+                title: 'أسطورة التنين والفتاة المحاربة (Sintel)',
+                category: 'أكشن',
+                rating: '9.7',
+                image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Sintel_poster.jpg/640px-Sintel_poster.jpg',
+                desc: 'ملحمة كرتونية مؤثرة حول فتاة شجاعة تجوب العالم بحثاً عن تنينها الصغير الذي اختُطف منها.',
+                episodes: [
+                    { name: 'الحلقة 1 - بداية الرحلة', sourceType: 'url', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4' }
+                ]
+            },
+            {
+                id: 'c4',
+                title: 'دموع الفولاذ - أبطال المستقبل',
+                category: 'أنمي',
+                rating: '9.1',
+                image: 'https://images.unsplash.com/photo-1618336753974-aae8e04506aa?auto=format&fit=crop&w=640&q=80',
+                desc: 'مجموعة من الأبطال يتحدون لإنقاذ المدينة من سيطرة الروبوتات في مغامرة مليئة بالإثارة.',
+                episodes: [
+                    { name: 'الحلقة 1 - المواجهة', sourceType: 'url', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4' }
+                ]
+            }
+        ];
+
+        // حالة التطبيق
+        let cartoons = [];
+        let currentCategory = 'الكل';
+        let searchQuery = '';
+        let customAssets = {
+            logo: '',
+            banner: ''
+        };
+        let activeObjectUrls = []; // لتتبع الروابط المؤقتة وتحرير الذاكرة
+        let builderEpisodes = []; // قائمة الحلقات المؤقتة داخل نافذة النشر
+        const sessionVideos = new Map(); // تخزين احتياطي فوري في الذاكرة لضمان التشغيل حتى لو قيّد المتصفح IndexedDB
+
+        // ================= إدارة قاعدة بيانات IndexedDB لتخزين مقاطع الفيديو محلياً =================
+        const DB_NAME = 'ToonPlusVideoDB';
+        const DB_STORE = 'videos';
+        const DB_VERSION = 2;
+
+        function openVideoDB() {
+            return new Promise((resolve, reject) => {
+                if (!window.indexedDB) {
+                    reject(new Error('IndexedDB غير مدعوم في هذا المتصفح'));
+                    return;
+                }
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+                request.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(DB_STORE)) {
+                        db.createObjectStore(DB_STORE, { keyPath: 'id' });
+                    }
+                };
+                request.onsuccess = (e) => resolve(e.target.result);
+                request.onerror = (e) => reject(e.target.error || new Error('فشل فتح قاعدة البيانات'));
+            });
+        }
+
+        // تحويل File إلى ArrayBuffer وتخزينه لتفادي خطأ DataCloneError / UnknownError في iOS Safari و WebView
+        async function saveVideoBlobToDB(id, fileBlob, fileName, fileSize) {
+            const buffer = await fileBlob.arrayBuffer();
+            const mimeType = fileBlob.type || (fileName.toLowerCase().endsWith('.mov') ? 'video/quicktime' : 'video/mp4');
+            const db = await openVideoDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(DB_STORE, 'readwrite');
+                const store = tx.objectStore(DB_STORE);
+                store.put({
+                    id,
+                    buffer,
+                    type: mimeType,
+                    fileName,
+                    fileSize,
+                    updatedAt: Date.now()
+                });
+                tx.oncomplete = () => resolve(id);
+                tx.onerror = (e) => reject(e.target.error || new Error('فشل الحفظ في قاعدة البيانات'));
+                tx.onabort = (e) => reject(e.target.error || new Error('تم إلغاء عملية الحفظ بسبب المساحة'));
+            });
+        }
+
+        async function getVideoRecordFromDB(id) {
+            // التحقق أولاً من الذاكرة النشطة للجلسة الحالية
+            if (sessionVideos.has(id)) {
+                const item = sessionVideos.get(id);
+                return {
+                    blob: item.file,
+                    fileName: item.fileName,
+                    fileSize: item.fileSize
+                };
+            }
+
+            const db = await openVideoDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(DB_STORE, 'readonly');
+                const store = tx.objectStore(DB_STORE);
+                const req = store.get(id);
+                req.onsuccess = () => {
+                    const res = req.result;
+                    if (!res) {
+                        resolve(null);
+                        return;
+                    }
+                    // إعادة بناء Blob من ArrayBuffer أو استخدام Blob مباشرة إن وُجد
+                    const blob = res.buffer
+                        ? new Blob([res.buffer], { type: res.type || 'video/mp4' })
+                        : res.blob;
+                    resolve({
+                        blob,
+                        fileName: res.fileName,
+                        fileSize: res.fileSize
+                    });
+                };
+                req.onerror = (e) => reject(e.target.error);
+            });
+        }
+
+        async function deleteVideoFromDB(id) {
+            sessionVideos.delete(id);
+            try {
+                const db = await openVideoDB();
+                const tx = db.transaction(DB_STORE, 'readwrite');
+                tx.objectStore(DB_STORE).delete(id);
+            } catch (e) {
+                console.warn('تعذر حذف الفيديو من IndexedDB:', e);
+            }
+        }
+
+        async function clearAllVideosFromDB() {
+            sessionVideos.clear();
+            try {
+                const db = await openVideoDB();
+                const tx = db.transaction(DB_STORE, 'readwrite');
+                tx.objectStore(DB_STORE).clear();
+            } catch (e) {
+                console.warn('تعذر مسح قاعدة بيانات الفيديو:', e);
+            }
+        }
+
+        function formatFileSize(bytes) {
+            if (!bytes) return '';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+
+        // تهيئة الموقع عند التحميل
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            applyCustomAssets();
+            renderCartoons();
+        });
+
+        // تحميل البيانات من localStorage أو من البيانات المدمجة عند التصدير
+        function loadState() {
+            try {
+                const savedCartoons = localStorage.getItem('toonplus_cartoons');
+                const savedAssets = localStorage.getItem('toonplus_assets');
+
+                if (savedCartoons) {
+                    cartoons = JSON.parse(savedCartoons);
+                } else {
+                    cartoons = [...DEFAULT_CARTOONS];
+                    saveCartoons();
+                }
+
+                if (savedAssets) {
+                    customAssets = JSON.parse(savedAssets);
+                }
+            } catch (e) {
+                console.error('خطأ في قراءة البيانات:', e);
+                cartoons = [...DEFAULT_CARTOONS];
+            }
+        }
+
+        function saveCartoons() {
+            localStorage.setItem('toonplus_cartoons', JSON.stringify(cartoons));
+        }
+
+        function saveAssets() {
+            localStorage.setItem('toonplus_assets', JSON.stringify(customAssets));
+        }
+
+        // تطبيق الشعار والبانر المخصصين إن وجدا
+        function applyCustomAssets() {
+            const logoImg = document.getElementById('custom-logo-img');
+            const defaultSvg = document.getElementById('default-logo-svg');
+            const bannerImg = document.getElementById('hero-banner-img');
+
+            if (customAssets.logo) {
+                logoImg.src = customAssets.logo;
+                logoImg.classList.remove('hidden');
+                defaultSvg.classList.add('hidden');
+            } else {
+                logoImg.classList.add('hidden');
+                defaultSvg.classList.remove('hidden');
+            }
+
+            if (customAssets.banner) {
+                bannerImg.src = customAssets.banner;
+                bannerImg.classList.remove('opacity-45');
+                bannerImg.classList.add('opacity-70');
+            } else {
+                bannerImg.src = 'https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1920&q=80';
+            }
+        }
+
+        // عرض بطاقات الكارتون في الشبكة
+        function renderCartoons() {
+            const grid = document.getElementById('cartoon-grid');
+            const emptyState = document.getElementById('empty-state');
+            const countEl = document.getElementById('total-count');
+
+            const filtered = cartoons.filter(item => {
+                const matchesCat = currentCategory === 'الكل' || item.category === currentCategory;
+                const matchesSearch = item.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                                      item.desc.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesCat && matchesSearch;
+            });
+
+            countEl.textContent = filtered.length;
+            grid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(cartoon => {
+                const fallbackImg = `https://placehold.co/600x800/18181b/e11d48?text=${encodeURIComponent(cartoon.title)}`;
+                const epCount = cartoon.episodes ? cartoon.episodes.length : 1;
+
+                const card = document.createElement('div');
+                card.className = 'bg-brand-card border border-zinc-800/90 rounded-2xl overflow-hidden flex flex-col card-hover group relative';
+                card.innerHTML = `
+                    <!-- صورة الغلاف -->
+                    <div class="relative aspect-[3/4] overflow-hidden bg-zinc-900 cursor-pointer" onclick="openPlayer('${cartoon.id}')">
+                        <img src="${cartoon.image || fallbackImg}" onerror="this.src='${fallbackImg}'" alt="${cartoon.title}" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-black/30"></div>
+                        
+                        <!-- شارة التصنيف والتقييم -->
+                        <div class="absolute top-3 right-3 flex items-center gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-rose-600/90 backdrop-blur-sm text-white text-[11px] font-bold shadow">
+                                ${cartoon.category}
+                            </span>
+                        </div>
+                        <div class="absolute top-3 left-3 px-2 py-1 rounded-lg bg-black/70 backdrop-blur-sm text-amber-400 text-xs font-extrabold flex items-center gap-1">
+                            <i class="fa-solid fa-star text-[10px]"></i>
+                            <span>${cartoon.rating || '9.0'}</span>
+                        </div>
+
+                        <!-- زر تشغيل عائم عند التمرير -->
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40">
+                            <div class="w-14 h-14 rounded-full bg-rose-600 text-white flex items-center justify-center text-xl shadow-xl shadow-rose-600/50 transform scale-75 group-hover:scale-100 transition-transform">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </div>
+                        </div>
+
+                        <!-- عدد الحلقات -->
+                        <div class="absolute bottom-3 right-3 text-xs font-bold text-zinc-200 bg-zinc-950/80 px-2.5 py-1 rounded-lg border border-zinc-800">
+                            <i class="fa-solid fa-layer-group text-rose-500 ml-1"></i>${epCount} ${epCount > 1 ? 'حلقات' : 'حلقة'}
+                        </div>
+                    </div>
+
+                    <!-- تفاصيل البطاقة -->
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 onclick="openPlayer('${cartoon.id}')" class="font-extrabold text-base text-white group-hover:text-rose-400 transition cursor-pointer line-clamp-1 mb-1.5">
+                                ${cartoon.title}
+                            </h3>
+                            <p class="text-xs text-zinc-400 line-clamp-2 leading-relaxed mb-4">
+                                ${cartoon.desc}
+                            </p>
+                        </div>
+
+                        <div class="flex items-center gap-2 pt-2 border-t border-zinc-800/80">
+                            <button onclick="openPlayer('${cartoon.id}')" class="flex-1 bg-zinc-800 hover:bg-rose-600 text-white text-xs font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-play"></i>
+                                <span>مشاهدة الآن</span>
+                            </button>
+                            <button onclick="openAddEpisodeModal('${cartoon.id}')" title="إضافة حلقة جديدة" class="p-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-rose-400 border border-zinc-800 transition">
+                                <i class="fa-solid fa-folder-plus text-xs"></i>
+                            </button>
+                            <button onclick="deleteCartoon('${cartoon.id}')" title="حذف الكارتون" class="p-2.5 rounded-xl bg-zinc-900 hover:bg-red-950 text-zinc-500 hover:text-red-400 border border-zinc-800 transition">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // التصفية والبحث
+        function filterByCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'cat-btn active px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 text-white transition whitespace-nowrap';
+                } else {
+                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800 transition whitespace-nowrap';
+                }
+            });
+            renderCartoons();
+        }
+
+        function handleSearch(val) {
+            searchQuery = val.trim();
+            document.getElementById('search-input-desktop').value = val;
+            document.getElementById('search-input-mobile').value = val;
+            renderCartoons();
+        }
+
+        function resetFilters() {
+            currentCategory = 'الكل';
+            searchQuery = '';
+            document.getElementById('search-input-desktop').value = '';
+            document.getElementById('search-input-mobile').value = '';
+            filterByCategory('الكل');
+        }
+
+        function scrollToCatalog() {
+            document.getElementById('catalog-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ================= منطق مشغل الفيديو والحلقات =================
+        function openPlayer(cartoonId) {
+            const cartoon = cartoons.find(c => c.id === cartoonId);
+            if (!cartoon) return;
+
+            document.getElementById('player-title').textContent = cartoon.title;
+            document.getElementById('player-badge').textContent = cartoon.category;
+            document.getElementById('player-desc').textContent = cartoon.desc;
+            document.getElementById('player-rating').innerHTML = `<i class="fa-solid fa-star ml-1"></i>${cartoon.rating || '9.0'}`;
+
+            // ربط زر إضافة حلقة داخل المشغل
+            const addMoreBtn = document.getElementById('add-more-ep-btn');
+            addMoreBtn.onclick = () => {
+                closePlayerModal();
+                openAddEpisodeModal(cartoon.id);
+            };
+
+            const episodes = cartoon.episodes && cartoon.episodes.length > 0 
+                ? cartoon.episodes 
+                : [{ name: 'الحلقة 1', sourceType: 'url', url: '' }];
+
+            document.getElementById('episodes-count-badge').textContent = `${episodes.length} حلقة`;
+
+            const listContainer = document.getElementById('episodes-list');
+            listContainer.innerHTML = '';
+
+            episodes.forEach((ep, idx) => {
+                const isLocal = ep.sourceType === 'local' || Boolean(ep.videoDbId);
+                const btn = document.createElement('button');
+                btn.className = `ep-item-btn w-full text-right px-3.5 py-3 rounded-xl text-xs font-bold flex items-center justify-between transition ${idx === 0 ? 'bg-rose-600 text-white' : 'bg-zinc-800/80 text-zinc-300 hover:bg-zinc-700'}`;
+                btn.innerHTML = `
+                    <span class="truncate flex items-center gap-2">
+                        <i class="fa-solid ${isLocal ? 'fa-file-video' : 'fa-circle-play'}"></i>
+                        <span class="truncate">${ep.name}</span>
+                    </span>
+                    <span class="text-[10px] opacity-80 shrink-0 mr-2">${isLocal ? 'ملف محلي' : 'تشغيل'}</span>
+                `;
+                btn.onclick = () => {
+                    document.querySelectorAll('.ep-item-btn').forEach(b => {
+                        b.className = 'ep-item-btn w-full text-right px-3.5 py-3 rounded-xl text-xs font-bold flex items-center justify-between transition bg-zinc-800/80 text-zinc-300 hover:bg-zinc-700';
+                    });
+                    btn.className = 'ep-item-btn w-full text-right px-3.5 py-3 rounded-xl text-xs font-bold flex items-center justify-between transition bg-rose-600 text-white';
+                    playEpisodeVideo(ep);
+                };
+                listContainer.appendChild(btn);
+            });
+
+            playEpisodeVideo(episodes[0]);
+            document.getElementById('player-modal').classList.remove('hidden');
+        }
+
+        async function playEpisodeVideo(episode) {
+            const wrapper = document.getElementById('video-wrapper');
+            document.getElementById('current-episode-name').textContent = episode.name;
+
+            // تحرير أي روابط مؤقتة سابقة لتفادي استهلاك الذاكرة
+            activeObjectUrls.forEach(u => URL.revokeObjectURL(u));
+            activeObjectUrls = [];
+
+            // 1. إذا كانت الحلقة مرفوعة من الجهاز ومخزنة في IndexedDB
+            if (episode.videoDbId) {
+                wrapper.innerHTML = `<div class="text-zinc-300 text-sm p-6 text-center flex items-center gap-2"><i class="fa-solid fa-spinner fa-spin text-rose-500"></i><span>جاري تحميل المقطع من الجهاز...</span></div>`;
+                try {
+                    const record = await getVideoRecordFromDB(episode.videoDbId);
+                    if (record && record.blob) {
+                        const objectUrl = URL.createObjectURL(record.blob);
+                        activeObjectUrls.push(objectUrl);
+                        const videoType = record.blob.type || (episode.fallbackFileName && episode.fallbackFileName.toLowerCase().endsWith('.mov') ? 'video/quicktime' : 'video/mp4');
+                        wrapper.innerHTML = `
+                            <video controls autoplay playsinline class="w-full h-full bg-black">
+                                <source src="${objectUrl}" type="${videoType}">
+                                <source src="${objectUrl}">
+                                متصفحك لا يدعم تشغيل هذا الفيديو.
+                            </video>
+                        `;
+                        return;
+                    } else if (episode.fallbackFileName) {
+                        // في حال فتح ملف HTML مُصدّر على جهاز آخر وكان حجم الفيديو كبيراً فلم يُدمج كـ Base64
+                        wrapper.innerHTML = `
+                            <video controls autoplay playsinline class="w-full h-full bg-black">
+                                <source src="${episode.fallbackFileName}" type="video/mp4">
+                                تعذر العثور على ملف الفيديو (${episode.fallbackFileName}). تأكد من وضعه بجانب ملف الموقع.
+                            </video>
+                        `;
+                        return;
+                    }
+                } catch (err) {
+                    console.error('خطأ في قراءة الفيديو المحلي:', err);
+                }
+            }
+
+            // 2. إذا كانت الحلقة رابطاً مباشراً أو Base64 مُدمج أو YouTube
+            const url = (episode.url || '').trim();
+            if (!url) {
+                wrapper.innerHTML = `<div class="text-zinc-400 text-sm p-6 text-center">لم يتم إضافة مقطع فيديو لهذه الحلقة بعد.</div>`;
+                return;
+            }
+
+            const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+            if (ytMatch && ytMatch[1]) {
+                const embedUrl = `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`;
+                wrapper.innerHTML = `<iframe src="${embedUrl}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+            } else {
+                wrapper.innerHTML = `
+                    <video controls autoplay playsinline class="w-full h-full bg-black">
+                        <source src="${url}">
+                        متصفحك لا يدعم تشغيل هذا الفيديو.
+                    </video>
+                `;
+            }
+        }
+
+        function closePlayerModal() {
+            activeObjectUrls.forEach(u => URL.revokeObjectURL(u));
+            activeObjectUrls = [];
+            document.getElementById('video-wrapper').innerHTML = '';
+            document.getElementById('player-modal').classList.add('hidden');
+        }
+
+        // ================= منطق نشر كارتون جديد وإضافة الحلقات =================
+        function openPublishModal() {
+            document.getElementById('edit-cartoon-id').value = '';
+            document.getElementById('cartoon-meta-fields').classList.remove('hidden');
+            document.getElementById('input-title').required = true;
+            document.getElementById('input-desc').required = true;
+            document.getElementById('publish-modal-heading').innerHTML = `<i class="fa-solid fa-clapperboard text-rose-500"></i><span>نشر كارتون أو مسلسل جديد</span>`;
+            document.getElementById('publish-submit-btn').innerHTML = `<i class="fa-solid fa-check ml-1.5"></i><span>نشر في الموقع الآن</span>`;
+
+            document.getElementById('publish-form').reset();
+            builderEpisodes = [{ name: 'الحلقة 1', mode: 'file', file: null, url: '' }];
+            renderEpisodeBuilder();
+            document.getElementById('publish-modal').classList.remove('hidden');
+        }
+
+        function openAddEpisodeModal(cartoonId) {
+            const cartoon = cartoons.find(c => c.id === cartoonId);
+            if (!cartoon) return;
+
+            const nextEpNum = (cartoon.episodes ? cartoon.episodes.length : 0) + 1;
+            document.getElementById('edit-cartoon-id').value = cartoonId;
+            document.getElementById('cartoon-meta-fields').classList.add('hidden');
+            document.getElementById('input-title').required = false;
+            document.getElementById('input-desc').required = false;
+            document.getElementById('publish-modal-heading').innerHTML = `<i class="fa-solid fa-folder-plus text-rose-500"></i><span>إضافة حلقات إلى: ${cartoon.title}</span>`;
+            document.getElementById('publish-submit-btn').innerHTML = `<i class="fa-solid fa-plus ml-1.5"></i><span>إضافة الحلقات</span>`;
+
+            builderEpisodes = [{ name: `الحلقة ${nextEpNum}`, mode: 'file', file: null, url: '' }];
+            renderEpisodeBuilder();
+            document.getElementById('publish-modal').classList.remove('hidden');
+        }
+
+        function closePublishModal() {
+            document.getElementById('publish-modal').classList.add('hidden');
+        }
+
+        function addEpisodeBuilderRow() {
+            const editId = document.getElementById('edit-cartoon-id').value;
+            let baseCount = 0;
+            if (editId) {
+                const c = cartoons.find(item => item.id === editId);
+                baseCount = c && c.episodes ? c.episodes.length : 0;
+            }
+            const nextNum = baseCount + builderEpisodes.length + 1;
+            builderEpisodes.push({ name: `الحلقة ${nextNum}`, mode: 'file', file: null, url: '' });
+            renderEpisodeBuilder();
+        }
+
+        function removeEpisodeBuilderRow(index) {
+            if (builderEpisodes.length <= 1) return;
+            builderEpisodes.splice(index, 1);
+            renderEpisodeBuilder();
+        }
+
+        function switchEpisodeMode(index, mode) {
+            builderEpisodes[index].mode = mode;
+            renderEpisodeBuilder();
+        }
+
+        function handleEpisodeFileSelect(index, event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            builderEpisodes[index].file = file;
+            // اقتراح اسم الحلقة من اسم الملف إذا لم يغيّره المستخدم
+            if (!builderEpisodes[index].name || builderEpisodes[index].name.startsWith('الحلقة ')) {
+                const cleanName = file.name.replace(/\.[^/.]+$/, "");
+                if (cleanName) builderEpisodes[index].name = cleanName;
+            }
+            renderEpisodeBuilder();
+        }
+
+        function renderEpisodeBuilder() {
+            const container = document.getElementById('episodes-builder-container');
+            container.innerHTML = '';
+
+            builderEpisodes.forEach((ep, idx) => {
+                const isFileMode = ep.mode === 'file';
+                const card = document.createElement('div');
+                card.className = 'bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-3 relative';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <input type="text" value="${ep.name.replace(/"/g, '&quot;')}" oninput="builderEpisodes[${idx}].name = this.value" placeholder="عنوان الحلقة (مثال: الحلقة 1)" 
+                               class="flex-1 bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-white focus:border-rose-500 focus:outline-none">
+                        ${builderEpisodes.length > 1 ? `
+                            <button type="button" onclick="removeEpisodeBuilderRow(${idx})" class="w-8 h-8 rounded-xl bg-zinc-800 hover:bg-red-950 text-zinc-400 hover:text-red-400 flex items-center justify-center transition" title="إزالة الحلقة">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        ` : ''}
+                    </div>
+
+                    <!-- أزرار التبديل (Tabs) بين رفع مقطع من الجهاز أو رابط فيديو -->
+                    <div class="grid grid-cols-2 gap-1.5 bg-zinc-950 p-1 rounded-xl border border-zinc-800/80">
+                        <button type="button" onclick="switchEpisodeMode(${idx}, 'file')" 
+                                class="py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition ${isFileMode ? 'bg-rose-600 text-white shadow' : 'text-zinc-400 hover:text-white'}">
+                            <i class="fa-solid fa-upload"></i>
+                            <span>رفع مقطع من الجهاز</span>
+                        </button>
+                        <button type="button" onclick="switchEpisodeMode(${idx}, 'url')" 
+                                class="py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition ${!isFileMode ? 'bg-rose-600 text-white shadow' : 'text-zinc-400 hover:text-white'}">
+                            <i class="fa-solid fa-link"></i>
+                            <span>رابط فيديو (YouTube / MP4)</span>
+                        </button>
+                    </div>
+
+                    ${isFileMode ? `
+                        <div>
+                            <label class="cursor-pointer flex flex-col items-center justify-center gap-1.5 bg-zinc-950/80 hover:bg-zinc-950 border-2 border-dashed ${ep.file ? 'border-emerald-500/60' : 'border-zinc-700 hover:border-rose-500/60'} rounded-xl py-4 px-4 text-center transition">
+                                <i class="fa-solid ${ep.file ? 'fa-circle-check text-emerald-400 text-xl' : 'fa-film text-rose-500 text-xl'}"></i>
+                                ${ep.file ? `
+                                    <span class="text-xs font-extrabold text-emerald-400 truncate max-w-full">${ep.file.name}</span>
+                                    <span class="text-[11px] text-zinc-400">الحجم: ${formatFileSize(ep.file.size)} • اضغط لتغيير المقطع</span>
+                                ` : `
+                                    <span class="text-xs font-bold text-zinc-200">اضغط لاختيار مقطع فيديو من جهازك</span>
+                                    <span class="text-[11px] text-zinc-500">يدعم MP4, WebM, MOV, MKV</span>
+                                `}
+                                <input type="file" accept="video/*,.mkv,.mov,.mp4,.webm" onchange="handleEpisodeFileSelect(${idx}, event)" class="hidden">
+                            </label>
+                            <p class="text-[11px] text-zinc-400 mt-1.5 flex items-center gap-1">
+                                <i class="fa-solid fa-shield-halved text-rose-400"></i>
+                                <span>يُحفظ المقطع في متصفحك ويعمل فوراً بدون إنترنت.</span>
+                            </p>
+                        </div>
+                    ` : `
+                        <div>
+                            <input type="url" dir="ltr" value="${ep.url.replace(/"/g, '&quot;')}" oninput="builderEpisodes[${idx}].url = this.value" 
+                                   placeholder="https://www.youtube.com/watch?v=... أو رابط MP4 مباشر" 
+                                   class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs text-white font-mono focus:border-rose-500 focus:outline-none">
+                        </div>
+                    `}
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function handlePosterUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('input-image').value = e.target.result;
+                showToast('تم إرفاق صورة الغلاف من جهازك');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function handlePublishSubmit(e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('publish-submit-btn');
+            const originalBtnHtml = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin ml-1.5"></i><span>جاري تجهيز المقاطع...</span>`;
+
+            let usedSessionFallback = false;
+
+            try {
+                const processedEpisodes = [];
+                for (let i = 0; i < builderEpisodes.length; i++) {
+                    const ep = builderEpisodes[i];
+                    const epName = (ep.name || `الحلقة ${i + 1}`).trim();
+
+                    if (ep.mode === 'file') {
+                        if (!ep.file) {
+                            showToast(`يرجى اختيار ملف فيديو للحلقة (${epName})`, 'error');
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = originalBtnHtml;
+                            return;
+                        }
+
+                        submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin ml-1.5"></i><span>حفظ الحلقة ${i + 1} من ${builderEpisodes.length}...</span>`;
+
+                        const videoDbId = 'vid_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+
+                        // 1. حفظ فوري في الذاكرة النشطة لضمان عدم ضياع المقطع أبداً
+                        sessionVideos.set(videoDbId, {
+                            file: ep.file,
+                            fileName: ep.file.name,
+                            fileSize: ep.file.size
+                        });
+
+                        // 2. محاولة التخزين الدائم في IndexedDB باستخدام ArrayBuffer بالتتابع
+                        try {
+                            await saveVideoBlobToDB(videoDbId, ep.file, ep.file.name, ep.file.size);
+                        } catch (dbErr) {
+                            console.warn('تم التراجع للتخزين المؤقت للجلسة بسبب قيود المتصفح أو كبر الحجم:', dbErr);
+                            usedSessionFallback = true;
+                        }
+
+                        processedEpisodes.push({
+                            name: epName,
+                            sourceType: 'local',
+                            videoDbId: videoDbId,
+                            fallbackFileName: ep.file.name
+                        });
+                    } else {
+                        if (!ep.url || !ep.url.trim()) {
+                            showToast(`يرجى إدخال رابط الفيديو للحلقة (${epName})`, 'error');
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = originalBtnHtml;
+                            return;
+                        }
+                        processedEpisodes.push({
+                            name: epName,
+                            sourceType: 'url',
+                            url: ep.url.trim()
+                        });
+                    }
+                }
+
+                const editCartoonId = document.getElementById('edit-cartoon-id').value;
+                if (editCartoonId) {
+                    const target = cartoons.find(c => c.id === editCartoonId);
+                    if (target) {
+                        target.episodes = [...(target.episodes || []), ...processedEpisodes];
+                        saveCartoons();
+                        renderCartoons();
+                        closePublishModal();
+                        if (usedSessionFallback) {
+                            showToast('تمت إضافة الحلقات في الجلسة الحالية (يُفضل تصدير الموقع لحفظها).', 'info');
+                        } else {
+                            showToast('تمت إضافة الحلقات الجديدة بنجاح!');
+                        }
+                    }
+                } else {
+                    const title = document.getElementById('input-title').value.trim();
+                    const category = document.getElementById('input-category').value;
+                    const image = document.getElementById('input-image').value.trim();
+                    const rating = document.getElementById('input-rating').value || '9.0';
+                    const desc = document.getElementById('input-desc').value.trim();
+
+                    const newCartoon = {
+                        id: 'c_' + Date.now(),
+                        title,
+                        category,
+                        rating,
+                        image,
+                        desc,
+                        episodes: processedEpisodes
+                    };
+
+                    cartoons.unshift(newCartoon);
+                    saveCartoons();
+                    renderCartoons();
+                    closePublishModal();
+                    if (usedSessionFallback) {
+                        showToast('تم النشر بنجاح! المقاطع تعمل الآن في الجلسة الحالية (استخدم تصدير الموقع لحفظها).', 'info');
+                    } else {
+                        showToast('تم نشر الكارتون ومقاطع الفيديو بنجاح!');
+                    }
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('حدث خطأ غير متوقع: ' + (err.message || 'تعذر إكمال العملية'), 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHtml;
+            }
+        }
+
+        async function deleteCartoon(id) {
+            const target = cartoons.find(c => c.id === id);
+            if (target && target.episodes) {
+                for (const ep of target.episodes) {
+                    if (ep.videoDbId) {
+                        await deleteVideoFromDB(ep.videoDbId);
+                    }
+                }
+            }
+            cartoons = cartoons.filter(c => c.id !== id);
+            saveCartoons();
+            renderCartoons();
+            showToast('تم حذف العمل من المكتبة', 'info');
+        }
+        async function resetAllData() {
+            localStorage.removeItem('toonplus_cartoons');
+            localStorage.removeItem('toonplus_assets');
+            await clearAllVideosFromDB();
+            customAssets = { logo: '', banner: '' };
+            cartoons = [...DEFAULT_CARTOONS];
+            applyCustomAssets();
+            renderCartoons();
+            closeSettingsModal();
+            showToast('تمت إعادة ضبط الموقع إلى الوضع الافتراضي');
+        }
+
+        function blobToDataURL(blob) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(reader.error);
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        // تصدير الموقع كملف index.html كامل وجاهز للنشر على الإنترنت
+        async function exportSiteHTML() {
+            try {
+                showToast('جاري تجهيز وتصدير ملف الموقع...', 'info');
+
+                // تحضير نسخة من الكارتون مع تضمين المقاطع الصغيرة (أقل من 25 ميجابايت) بصيغة Base64
+                const exportCartoons = JSON.parse(JSON.stringify(cartoons));
+                let hasLargeExternalFiles = false;
+                const MAX_EMBED_SIZE = 25 * 1024 * 1024; // 25 MB
+
+                for (const cartoon of exportCartoons) {
+                    if (!cartoon.episodes) continue;
+                    for (const ep of cartoon.episodes) {
+                        if (ep.videoDbId) {
+                            const record = await getVideoRecordFromDB(ep.videoDbId);
+                            if (record && record.blob) {
+                                if (record.blob.size <= MAX_EMBED_SIZE) {
+                                    ep.url = await blobToDataURL(record.blob);
+                                    ep.sourceType = 'embedded';
+                                    delete ep.videoDbId;
+                                } else {
+                                    // للمقاطع الكبيرة جداً، نربطها باسم الملف ليتم وضعها بجانب index.html على الاستضافة
+                                    ep.url = record.fileName || ep.fallbackFileName || '';
+                                    ep.sourceType = 'url';
+                                    delete ep.videoDbId;
+                                    hasLargeExternalFiles = true;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                const docClone = document.documentElement.cloneNode(true);
+                
+                // إخفاء النوافذ المنبثقة في النسخة المصدرة
+                docClone.querySelector('#player-modal')?.classList.add('hidden');
+                docClone.querySelector('#publish-modal')?.classList.add('hidden');
+                docClone.querySelector('#settings-modal')?.classList.add('hidden');
+                docClone.querySelector('#video-wrapper').innerHTML = '';
+
+                let htmlContent = '<!DOCTYPE html>\n' + docClone.outerHTML;
+                const serializedCartoons = JSON.stringify(exportCartoons);
+                const serializedAssets = JSON.stringify(customAssets);
+
+                htmlContent = htmlContent.replace(
+                    /const DEFAULT_CARTOONS = \[[\s\S]*?\];/,
+                    `const DEFAULT_CARTOONS = ${serializedCartoons};`
+                );
+                htmlContent = htmlContent.replace(
+                    /let customAssets = \{[\s\S]*?\};/,
+                    `let customAssets = ${serializedAssets};`
+                );
+
+                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'index.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                if (hasLargeExternalFiles) {
+                    showToast('تم تحميل index.html! ملاحظة: ضع ملفات الفيديو الكبيرة بجانبه عند الرفع للاستضافة.', 'info');
+                } else {
+                    showToast('تم تحميل ملف index.html مدمجاً بالمقاطع وجاهزاً للنشر!');
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('حدث خطأ أثناء تصدير الملف', 'error');
+            }
+        }
+
+        // نظام التنبيهات العائمة
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            const iconEl = document.getElementById('toast-icon');
+
+            msgEl.textContent = message;
+            if (type === 'error') {
+                iconEl.className = 'fa-solid fa-circle-exclamation text-rose-500';
+            } else if (type === 'info') {
+                iconEl.className = 'fa-solid fa-circle-info text-sky-400';
+            } else {
+                iconEl.className = 'fa-solid fa-circle-check text-emerald-400';
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
