@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>حسين تون أكسترا | hussein toon extra</title>
+
+  <script>
+    if (location.pathname !== location.pathname.toLowerCase()) {
+      location.replace(location.pathname.toLowerCase() + location.search + location.hash);
+    }
+  </script>
+
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#e50914" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="حسين تون" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="images/icon-192.png" />
+
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --surface: #141418;
+      --surface-2: #1d1d24;
+      --border: #2b2b35;
+      --red: #e50914;
+      --red-dark: #b20710;
+      --text: #ffffff;
+      --muted: #a1a1aa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 11, 13, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 46px;
+      height: 46px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1.5px solid var(--red);
+    }
+
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      text-transform: lowercase;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover { background: var(--red-dark); }
+    .btn-secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: #292933; }
+    .btn-danger {
+      background: #3a1216;
+      color: #ff6b6b;
+      border: 1px solid #691b22;
+    }
+
+    .hero {
+      position: relative;
+      margin: 16px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .hero img {
+      width: 100%;
+      max-height: 270px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-overlay {
+      padding: 16px 18px;
+      background: linear-gradient(to top, #0b0b0d 15%, rgba(11,11,13,0.85) 100%);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-info h2 {
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    .hero-info p {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .controls {
+      padding: 0 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-box {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-box:focus { border-color: var(--red); }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+      font-weight: 700;
+    }
+
+    .grid {
+      padding: 8px 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
+    }
+
+    .card:hover { transform: translateY(-3px); border-color: var(--red); }
+
+    .thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      cursor: pointer;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .play-badge {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-cat {
+      font-size: 0.72rem;
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .card-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .card-actions button {
+      flex: 1;
+      padding: 7px;
+      font-size: 0.78rem;
+      justify-content: center;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .video-container {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .video-container iframe, .video-container video {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 24px 16px;
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <img id="appLogo" src="images/logo.jpg" alt="logo" />
+      <div class="brand-text">
+        <h1 id="appTitle">حسين تون أكسترا</h1>
+        <span id="appSubtitle">hussein toon extra</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn" onclick="openAddModal()">+ إضافة فيديو</button>
+      <button class="btn btn-secondary" onclick="openSettingsModal()">⚙️ الإعدادات</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img id="appBanner" src="images/banner.jpg" alt="banner" />
+    <div class="hero-overlay">
+      <div class="hero-info">
+        <h2 id="heroHeading">مرحباً بك في حسين تون أكسترا</h2>
+        <p id="heroSub">منصة <strong id="ownerBadge">حسين</strong> لمشاهدة أفضل حلقات الكرتون والأنمي والمقاطع الحصرية</p>
+      </div>
+      <button class="btn" onclick="openAddModal()">+ أضف حلقة أو فيديو</button>
+    </div>
+  </section>
+
+  <section class="controls">
+    <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن حلقة أو كرتون..." oninput="renderVideos()" />
+    <div class="tabs" id="categoryTabs">
+      <button class="tab active" onclick="setCategory('الكل', this)">الكل</button>
+      <button class="tab" onclick="setCategory('كرتون', this)">كرتون</button>
+      <button class="tab" onclick="setCategory('أنمي', this)">أنمي</button>
+      <button class="tab" onclick="setCategory('مقاطع خاصة', this)">مقاطع خاصة</button>
+    </div>
+  </section>
+
+  <main class="grid" id="videoGrid"></main>
+
+  <footer>
+    <p>جميع الحقوق محفوظة © <span id="footerOwner">حسين</span> — <span style="text-transform:lowercase;">hussein toon extra</span></p>
+  </footer>
+
+  <div class="modal-backdrop" id="videoModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">إضافة فيديو جديد</h3>
+        <button class="btn btn-secondary" onclick="closeModal('videoModal')">✕</button>
+      </div>
+      <form onsubmit="saveVideo(event)">
+        <input type="hidden" id="editIndex" value="-1" />
+        <div class="form-group">
+          <label>عنوان الفيديو أو الحلقة</label>
+          <input type="text" id="vidTitle" required placeholder="مثال: الحلقة الأولى - مغامرة جديدة" />
+        </div>
+        <div class="form-group">
+          <label>التصنيف</label>
+          <select id="vidCat">
+            <option value="كرتون">كرتون</option>
+            <option value="أنمي">أنمي</option>
+            <option value="مقاطع خاصة">مقاطع خاصة</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>رابط الفيديو (YouTube أو رابط MP4 مباشر)</label>
+          <input type="url" id="vidUrl" required placeholder="https://www.youtube.com/watch?v=..." />
+        </div>
+        <div class="form-group">
+          <label>صورة مصغرة (اختياري - يترك فارغاً لاستخدام شعار التطبيق)</label>
+          <input type="url" id="vidThumb" placeholder="images/banner.jpg" />
+        </div>
+        <div class="form-group">
+          <label>وصف مختصر</label>
+          <textarea id="vidDesc" rows="2" placeholder="اكتب وصفاً للحلقة..."></textarea>
+        </div>
+        <button type="submit" class="btn" style="width:100%; justify-content:center;">حفظ ونشر</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>تعديل اسم التطبيق والصور</h3>
+        <button class="btn btn-secondary" onclick="closeModal('settingsModal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label>اسم التطبيق</label>
+        <input type="text" id="setAppTitle" />
+      </div>
+      <div class="form-group">
+        <label>اسم المالك المعروض</label>
+        <input type="text" id="setOwnerName" />
+      </div>
+      <div class="form-group">
+        <label>تغيير شعار الدرع (صورة من جهازك)</label>
+        <input type="file" accept="image/*" onchange="updateImage(event, 'logo')" />
+      </div>
+      <div class="form-group">
+        <label>تغيير البنر الرئيسي (صورة من جهازك)</label>
+        <input type="file" accept="image/*" onchange="updateImage(event, 'banner')" />
+      </div>
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <button class="btn" style="flex:1; justify-content:center;" onclick="saveSettings()">حفظ التعديلات</button>
+        <button class="btn btn-secondary" onclick="exportBackup()">تصدير نسخة JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="playerModal">
+    <div class="modal" style="max-width:720px;">
+      <div class="modal-header">
+        <h3 id="playerTitle">مشاهدة</h3>
+        <button class="btn btn-secondary" onclick="closePlayer()">✕</button>
+      </div>
+      <div class="video-container" id="playerBox"></div>
+      <p id="playerDesc" style="color:var(--muted); font-size:0.88rem;"></p>
+    </div>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    const DEFAULT_SETTINGS = {
+      title: 'حسين تون أكسترا',
+      owner: 'حسين',
+      logo: 'images/logo.jpg',
+      banner: 'images/banner.jpg'
+    };
+
+    const DEFAULT_VIDEOS = [
+      {
+        title: 'مقدمة قناة حسين تون أكسترا الرسمية',
+        category: 'مقاطع خاصة',
+        url: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
+        thumb: 'images/banner.jpg',
+        desc: 'العرض التعريفي الرسمي لمنصة حسين تون أكسترا — اضغط على تعديل لتغيير الرابط أو إضافة حلقاتك.'
+      }
+    ];
+
+    let settings = JSON.parse(localStorage.getItem('hte_settings')) || DEFAULT_SETTINGS;
+    let videos = JSON.parse(localStorage.getItem('hte_videos')) || DEFAULT_VIDEOS;
+    let currentCat = 'الكل';
+
+    function applySettings() {
+      document.getElementById('appTitle').textContent = settings.title;
+      document.getElementById('heroHeading').textContent = 'مرحباً بك في ' + settings.title;
+      document.getElementById('ownerBadge').textContent = settings.owner;
+      document.getElementById('footerOwner').textContent = settings.owner;
+      document.getElementById('appLogo').src = settings.logo;
+      document.getElementById('appBanner').src = settings.banner;
+    }
+
+    function setCategory(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      renderVideos();
+    }
+
+    function renderVideos() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const grid = document.getElementById('videoGrid');
+      grid.innerHTML = '';
+
+      videos.forEach((v, idx) => {
+        const matchCat = currentCat === 'الكل' || v.category === currentCat;
+        const matchQuery = v.title.toLowerCase().includes(q) || (v.desc && v.desc.toLowerCase().includes(q));
+        if (!matchCat || !matchQuery) return;
+
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="thumb-wrap" onclick="playVideo(${idx})">
+            <img src="${v.thumb || settings.banner}" alt="${v.title}" onerror="this.src='images/banner.jpg'" />
+            <div class="play-badge">▶️</div>
+          </div>
+          <div class="card-body">
+            <span class="card-cat">${v.category}</span>
+            <h3 class="card-title">${v.title}</h3>
+            <p class="card-desc">${v.desc || ''}</p>
+            <div class="card-actions">
+              <button class="btn" onclick="playVideo(${idx})">مشاهدة</button>
+              <button class="btn btn-secondary" onclick="editVideo(${idx})">تعديل</button>
+              <button class="btn btn-danger" onclick="deleteVideo(${idx})">حذف</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openAddModal() {
+      document.getElementById('editIndex').value = -1;
+      document.getElementById('modalTitle').textContent = 'إضافة فيديو جديد';
+      document.getElementById('vidTitle').value = '';
+      document.getElementById('vidUrl').value = '';
+      document.getElementById('vidThumb').value = '';
+      document.getElementById('vidDesc').value = '';
+      document.getElementById('videoModal').classList.add('open');
+    }
+
+    function editVideo(idx) {
+      const v = videos[idx];
+      document.getElementById('editIndex').value = idx;
+      document.getElementById('modalTitle').textContent = 'تعديل الفيديو';
+      document.getElementById('vidTitle').value = v.title;
+      document.getElementById('vidCat').value = v.category;
+      document.getElementById('vidUrl').value = v.url;
+      document.getElementById('vidThumb').value = v.thumb || '';
+      document.getElementById('vidDesc').value = v.desc || '';
+      document.getElementById('videoModal').classList.add('open');
+    }
+
+    function saveVideo(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('editIndex').value);
+      const item = {
+        title: document.getElementById('vidTitle').value.trim(),
+        category: document.getElementById('vidCat').value,
+        url: document.getElementById('vidUrl').value.trim(),
+        thumb: document.getElementById('vidThumb').value.trim() || 'images/banner.jpg',
+        desc: document.getElementById('vidDesc').value.trim()
+      };
+      if (idx === -1) videos.unshift(item);
+      else videos[idx] = item;
+      localStorage.setItem('hte_videos', JSON.stringify(videos));
+      closeModal('videoModal');
+      renderVideos();
+    }
+
+    function deleteVideo(idx) {
+      if (!confirm('هل تريد حذف هذا الفيديو؟')) return;
+      videos.splice(idx, 1);
+      localStorage.setItem('hte_videos', JSON.stringify(videos));
+      renderVideos();
+    }
+
+    function getEmbedHtml(url) {
+      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (ytMatch) {
+        return `<iframe src="https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1" allowfullscreen></iframe>`;
+      }
+      return `<video src="${url}" controls autoplay playsinline></video>`;
+    }
+
+    function playVideo(idx) {
+      const v = videos[idx];
+      document.getElementById('playerTitle').textContent = v.title;
+      document.getElementById('playerDesc').textContent = v.desc || '';
+      document.getElementById('playerBox').innerHTML = getEmbedHtml(v.url);
+      document.getElementById('playerModal').classList.add('open');
+    }
+
+    function closePlayer() {
+      document.getElementById('playerBox').innerHTML = '';
+      closeModal('playerModal');
+    }
+
+    function openSettingsModal() {
+      document.getElementById('setAppTitle').value = settings.title;
+      document.getElementById('setOwnerName').value = settings.owner;
+      document.getElementById('settingsModal').classList.add('open');
+    }
+
+    function updateImage(e, key) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        settings[key] = reader.result;
+        applySettings();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveSettings() {
+      settings.title = document.getElementById('setAppTitle').value.trim() || 'حسين تون أكسترا';
+      settings.owner = document.getElementById('setOwnerName').value.trim() || 'حسين';
+      localStorage.setItem('hte_settings', JSON.stringify(settings));
+      applySettings();
+      closeModal('settingsModal');
+    }
+
+    function exportBackup() {
+      const data = JSON.stringify({ settings, videos }, null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'hussein-toon-extra-backup.json';
+      a.click();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    applySettings();
+    renderVideos();
+  </script>
+</body>
+</html>
